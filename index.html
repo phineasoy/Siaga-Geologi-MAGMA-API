@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siaga Geologi – Status Bencana Geologi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sticky-top">
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>INFORMASI KEBENCANAAN GEOLOGI INDONESIA</span>
+      <span><a href="#panduan">PANDUAN</a> &nbsp; | &nbsp; <a href="#sumber">SUMBER DATA</a></span>
+    </div>
+  </div>
+  <div class="brand-banner">
+    <div class="wrap brand-inner">
+      <div class="brand-mark" aria-hidden="true">SG</div>
+      <div><div class="brand-title">SIAGA GEOLOGI</div><div class="brand-subtitle">INFORMASI DAN PERINGATAN DINI BAHAYA GEOLOGI INDONESIA</div></div>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Navigasi utama">
+    <div class="wrap nav-inner">
+      <a href="#beranda">BERANDA</a><a href="#status">STATUS WILAYAH</a><a href="#gunung">GUNUNG API</a><a href="#gerakan">GERAKAN TANAH</a><a href="#panduan">PANDUAN</a>
+    </div>
+  </nav>
+</div>
+
+<header class="hero">
+  <!-- isi SVG, mast, h1, p tetap di sini -->
+<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.2">
+<path d="M-20 380C150 360 250 300 400 290S700 330 820 300"/><path d="M-20 340C130 320 240 250 400 240S690 290 820 260"/><path d="M-20 300C120 280 250 200 400 190S680 250 820 220"/><path d="M40 260C160 230 280 150 400 140S640 210 780 180"/><path d="M120 220C220 190 310 100 400 90S580 170 700 150"/><path d="M220 180C290 150 350 60 400 50S500 130 600 120"/><path d="M320 140C360 110 385 20 400 15S440 100 500 95"/></svg>
+<div class="wrap">
+<div class="mast"><span>Siaga Geologi</span><span id="tgl"></span></div>
+<span class="pill">Bersumber Dari Kanal PVMBG</span>
+<h1>Siaga Geologi: apa artinya untuk tempat tinggalmu?</h1>
+<p>Status gunung api dan laporan gerakan tanah dari MAGMA Indonesia. Pilih lokasimu, lalu lihat yang perlu dilakukan hari ini.</p>
+</div>
+</header>
+
+<main class="wrap" id="beranda">
+<div class="page-heading"><div class="breadcrumb">Beranda &nbsp;›&nbsp; Informasi Geologi</div><h2>INFORMASI STATUS BENCANA GEOLOGI</h2><p>Pantau status gunung api dan laporan gerakan tanah berdasarkan lokasimu.</p></div>
+<section class="panel" aria-label="Pilih lokasi" id="status">
+<div class="row">
+<div><label for="prov">Provinsi</label><select id="prov"></select></div>
+<div><label for="kab">Kabupaten / Kota</label><input id="kab" placeholder="mis. Garut, Solok, Lumajang"></div>
+<div><label for="kec">Kecamatan</label><input id="kec" placeholder="mis. Pakenjeng, Gunung Talang"></div>
+</div>
+<div class="btns">
+<button class="primary" id="cek">Cek status wilayahku</button>
+<button class="ghost" id="gps">Pakai lokasi saya</button>
+<button class="ghost" id="muat" type="button">Muat ulang data</button>
+<span id="dstat" role="status">Memuat data…</span>
+</div>
+</section>
+
+<section id="out" hidden>
+<div class="result lv0" id="res" role="status" aria-live="polite" style="grid-template-columns:1fr">
+<div><h2 id="rt"></h2><div class="chips" id="chips"></div><p id="rd"></p><ul class="why" id="why"></ul></div>
+</div>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="siap">Yang disiapkan</button>
+<button class="tab" role="tab" aria-selected="false" data-t="hindar">Yang dihindari</button>
+<button class="tab" role="tab" aria-selected="false" data-t="kabar">Yang disampaikan</button>
+</div>
+<div class="tabbody" id="tabbody" role="tabpanel"></div>
+
+<h2 class="sec" id="gunung">Gunung api di provinsi ini</h2>
+<div class="grid" id="vlist"></div>
+<h2 class="sec" id="gerakan">Laporan gerakan tanah terbaru di sekitarmu</h2>
+<div class="grid" id="glist"></div>
+</section>
+
+<h2 class="sec">Arti status gunung api</h2>
+<div class="legend">
+<div style="--lc:var(--g)"><span class="dot"></span><b>Level I – Normal</b><br>Aktivitas biasa. Tetap tahu jalur evakuasi.</div>
+<div style="--lc:var(--y)"><span class="dot"></span><b>Level II – Waspada</b><br>Ada peningkatan aktivitas. Patuhi batas radius dari pos pengamatan.</div>
+<div style="--lc:var(--o)"><span class="dot"></span><b>Level III – Siaga</b><br>Letusan bisa terjadi. Siapkan tas darurat dan jalur evakuasi.</div>
+<div style="--lc:var(--r)"><span class="dot"></span><b>Level IV – Awas</b><br>Letusan besar mengancam. Ikuti perintah evakuasi.</div>
+</div>
+
+<div class="note" id="panduan"><b>Cara membaca website ini</b>
+<ol>
+<li><b>Pilih lokasi.</b> Isi provinsi, kabupaten/kota, dan kecamatan, atau tekan "Pakai lokasi saya", lalu tekan "Cek status wilayahku".</li>
+<li><b>Lihat warna kartu.</b> Hijau berarti belum ada tanda bahaya, kuning perlu waspada, oranye siaga, dan merah zona merah.</li>
+<li><b>Baca penyebabnya.</b> Label di kartu menunjukkan asal peringatan: gunung api, gerakan tanah, atau gempa bumi. Tiap penyebab punya tingkatnya sendiri.</li>
+<li><b>Ikuti tiga tab.</b> "Yang disiapkan", "Yang dihindari", dan "Yang disampaikan" berisi langkah yang bisa dilakukan sebelum bencana terjadi.</li>
+<li><b>Cek sumber dan waktu.</b> Status diambil dari MAGMA Indonesia dan waktu pengambilannya tertulis di bagian bawah halaman. Untuk laporan lengkap, buka tautan ke <a href="https://magma.esdm.go.id" target="_blank" rel="noopener">magma.esdm.go.id</a>.</li>
+</ol>
+<p>"Zona merah" di sini hanya indikasi dari lokasi yang dipilih, bukan batas resmi. Radius aman dan perintah evakuasi hanya berlaku dari PVMBG, BPBD, dan pemerintah daerah.</p></div>
+</main>
+
+<footer class="wrap" id="sumber">
+<div id="src">Sumber: MAGMA Indonesia (vsi.esdm.go.id/data/api/v2).</div>
+<div>Website ini bukan merupakan kanal peringatan resmi PVMBG.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

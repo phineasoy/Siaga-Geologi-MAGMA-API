@@ -1,0 +1,57 @@
+/* ===== STYLE.CSS: tampilan (warna, ukuran, tata letak) ===== */
+:root{--bg:#f3f5f6;--card:#fff;--ink:#1a2327;--mute:#566870;--line:#d5dde0;
+--l0:#6b7a80;--l1:#2f7d4f;--l2:#a87400;--l3:#c24a0b;--l4:#b3201f;}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1d;--card:#1d262a;--ink:#eef2f3;--mute:#9db0b7;--line:#33444b;
+--l1:#58b57c;--l2:#e0a526;--l3:#f08040;--l4:#ff6b68;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 18px}
+header{padding-top:22px;padding-bottom:10px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--mute);margin:0}
+nav{display:flex;gap:6px;margin:16px 0;flex-wrap:wrap}
+nav button,.chips button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button[aria-selected=true],.chips button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--l3);outline-offset:2px}
+.banner{padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.95rem}
+.banner.info{background:#e6eef2;color:#1a2327}
+.banner.sim{background:var(--l4);color:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:8px}
+.list input{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c,var(--l0));padding:10px 12px;border-radius:8px;cursor:pointer}
+.item[aria-current=true]{outline:2px solid var(--ink)}
+.tag{font-size:.85rem;font-weight:700;color:var(--c)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.band{background:var(--c);color:#fff;padding:18px 20px}
+.band h2{margin:0;font-size:1.6rem}
+.gauge{display:flex;gap:5px;margin-top:10px}
+.gauge i{flex:1;height:10px;border-radius:3px;background:rgba(255,255,255,.3)}
+.gauge i.on{background:#fff}
+.sec{padding:16px 20px;border-top:1px solid var(--line)}
+.official{background:rgba(120,140,150,.1)}
+.official blockquote{margin:6px 0;padding-left:12px;border-left:4px solid var(--mute);white-space:pre-wrap}
+.meta{font-size:.9rem;color:var(--mute)}
+ul{margin:0 0 6px;padding-left:22px}
+li{margin-bottom:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sim-box{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px;font-size:.95rem}
+.sim-box select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:3px;flex:none}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:8px 0 16px}
+.bar div{height:100%;background:var(--l1);width:0;transition:width .2s}
+.note{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--l2);padding:10px 14px;border-radius:8px;max-width:none}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+.ev summary{cursor:pointer;padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.ev dl,.kv{margin:0;padding:4px 14px 12px;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 12px}
+.ev dt,.kv dt{color:var(--mute);font-size:.9rem;text-transform:none}
+.ev dd,.kv dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:560px){.ev dl,.kv{grid-template-columns:1fr}}
+nav{overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}
+footer{padding:22px 18px 40px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line);margin-top:30px}
+[hidden]{display:none!important}

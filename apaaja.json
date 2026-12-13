@@ -1,0 +1,72 @@
+{
+  "gerakanPages": 3,
+  "timeoutMs": 8000,
+  "sources": [
+    {
+      "name": "server lokal",
+      "base": "",
+      "paths": {
+        "gunung": "/api/gunung",
+        "gerakan": "/api/gerakantanah?page=",
+        "vona": "/api/vona",
+        "gempa": "/api/gempaterkini"
+      }
+    },
+    {
+      "name": "API VSI langsung",
+      "base": "https://vsi.esdm.go.id/data/api/v2",
+      "paths": {
+        "gunung": "/volcano/var",
+        "gerakan": "/ground-movement?page=",
+        "vona": "/volcano/vona",
+        "gempa": "/earthquake-tsunami"
+      }
+    }
+  ],
+  "modules": {
+    "gunung": {
+      "route": "/api/gunung",
+      "file": "./datagunung_node.js"
+    },
+    "gerakan": {
+      "route": "/api/gerakantanah",
+      "file": "./datagerakantanah_node.js"
+    },
+    "vona": {
+      "route": "/api/vona",
+      "file": "./datavona_node.js"
+    },
+    "gempa": {
+      "route": "/api/gempaterkini",
+      "file": "./gempaterkini_node.js"
+    },
+    "letusan": {
+      "route": "/api/letusanterkini",
+      "file": "./letusanterkini_node.js"
+    },
+    "statistik": {
+      "route": "/api/statistik",
+      "file": "./datastatistik_node.js"
+    },
+    "zona": {
+      "route": "/api/zona",
+      "file": "./datazona_node.js"
+    },
+    "tanggapan": {
+      "route": "/api/tanggapan",
+      "file": "./tanggapan_node.js"
+    },
+    "provinsi": {
+      "route": "/api/provinsi",
+      "file": "./daftarprovinsi_node.js"
+    },
+    "kabkota": {
+      "route": "/api/kabkota",
+      "file": "./daftarkabkota_node.js"
+    },
+    "kecamatan": {
+      "route": "/api/kecamatan",
+      "file": "./daftarkec_node.js"
+    }
+  }
+}

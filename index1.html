@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Paham Status Gunung</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Paham Status Gunung</h1>
+  <p class="sub">Status resmi gunung api, dijelaskan dengan bahasa sehari-hari.</p>
+</header>
+<main>
+  <nav role="tablist" aria-label="Menu">
+    <button role="tab" aria-selected="true" data-tab="gunung">Status Gunung</button>
+    <button role="tab" aria-selected="false" data-tab="letusan">Letusan</button>
+    <button role="tab" aria-selected="false" data-tab="gempa">Gempa</button>
+    <button role="tab" aria-selected="false" data-tab="tanah">Gerakan Tanah</button>
+    <button role="tab" aria-selected="false" data-tab="vona">Abu Vulkanik</button>
+    <button role="tab" aria-selected="false" data-tab="ringkasan">Ringkasan</button>
+    <button role="tab" aria-selected="false" data-tab="tas">Tas Siaga</button>
+    <button role="tab" aria-selected="false" data-tab="tentang">Tentang</button>
+  </nav>
+  <div id="banner"></div>
+
+  <section id="tab-gunung">
+    <label class="sim-box">
+      <input type="checkbox" id="simOn"> Mode simulasi (untuk demo):
+      <select id="simLevel" disabled>
+        <option value="1">Level I Normal</option>
+        <option value="2">Level II Waspada</option>
+        <option value="3">Level III Siaga</option>
+        <option value="4" selected>Level IV Awas</option>
+      </select>
+    </label>
+    <div class="grid">
+      <div class="list">
+        <input id="cari" type="search" placeholder="Cari nama gunung" aria-label="Cari nama gunung">
+        <div id="daftar" class="list"></div>
+      </div>
+      <div id="detail" class="panel"></div>
+    </div>
+  </section>
+
+  <section id="tab-letusan" hidden>
+    <h2>Kejadian letusan terkini</h2>
+    <p class="meta">Data resmi MAGMA, tidak kami ubah. Ketuk satu kejadian untuk melihat rinciannya.</p>
+    <p class="note"><strong>Penjelasan tim (bukan teks resmi):</strong> bila turun abu, pakai masker dan kacamata, tutup jendela, dan jangan menyapu abu kering tanpa masker. Ikuti arahan BPBD.</p>
+    <div id="ev-letusan"></div>
+  </section>
+  <section id="tab-gempa" hidden>
+    <h2>Gempa bumi terkini</h2>
+    <p class="meta">Data resmi MAGMA, tidak kami ubah.</p>
+    <p class="note"><strong>Penjelasan tim (bukan teks resmi):</strong> saat gempa, lindungi kepala dan berlindung di bawah meja yang kuat. Jauhi kaca dan rak tinggi. Setelah berhenti, keluar dengan tenang dan waspadai gempa susulan.</p>
+    <div id="ev-gempa"></div>
+  </section>
+  <section id="tab-tanah" hidden>
+    <h2>Gerakan tanah (longsor)</h2>
+    <p class="meta">Data resmi MAGMA, tidak kami ubah.</p>
+    <p class="note"><strong>Penjelasan tim (bukan teks resmi):</strong> waspada bila ada retakan baru di tanah, air sungai mendadak keruh, atau pohon mulai miring. Saat hujan deras, jauhi lereng dan laporkan ke aparat setempat.</p>
+    <div id="ev-tanah"></div>
+    <h3>Tanggapan petugas</h3>
+    <div id="ev-tanggapan"></div>
+  </section>
+  <section id="tab-vona" hidden>
+    <h2>Pemberitahuan abu vulkanik (VONA)</h2>
+    <p class="meta">Data resmi MAGMA, tidak kami ubah.</p>
+    <p class="note"><strong>Penjelasan tim (bukan teks resmi):</strong> VONA dibuat terutama untuk penerbangan. Kode warnanya menunjukkan ancaman bagi pesawat, bukan langsung bagi warga di darat. Untuk warga, lihat status gunung di menu Status Gunung.</p>
+    <div id="ev-vona"></div>
+  </section>
+  <section id="tab-ringkasan" hidden>
+    <h2>Ringkasan</h2>
+    <p class="meta">Isi file statistik dan zona, ditampilkan apa adanya.</p>
+    <h3>Statistik</h3><div id="kv-statistik"></div>
+    <h3>Zona bahaya</h3><div id="kv-zona"></div>
+  </section>
+
+  <section id="tab-tas" hidden>
+    <h2>Checklist tas siaga</h2>
+    <p class="meta">Centang yang sudah siap. Simpan tas di dekat pintu keluar dan ingatkan seluruh keluarga letaknya.</p>
+    <div class="bar"><div id="prog"></div></div>
+    <div id="checks"></div>
+  </section>
+
+  <section id="tab-tentang" hidden>
+    <h2>Tentang aplikasi ini</h2>
+    <p>Aplikasi ini mengambil status resmi dari API MAGMA Indonesia (PVMBG, Badan Geologi), lalu menjelaskannya dengan bahasa yang mudah dipahami semua usia.</p>
+    <p>Status resmi tidak diubah. Penjelasan, saran persiapan, dan pesan untuk keluarga, sekolah, dan warga adalah tulisan tim kami, ditampilkan terpisah dengan label yang jelas.</p>
+    <p><strong>Aplikasi ini bukan kanal peringatan resmi PVMBG.</strong> Untuk keputusan darurat, ikuti arahan BPBD, aparat setempat, dan sumber resmi PVMBG. Hubungi 112 saat darurat.</p>
+    <p class="meta" id="infoData"></p>
+  </section>
+</main>
+<footer>
+  Sumber data: MAGMA Indonesia (PVMBG, Badan Geologi, Kementerian ESDM). Aplikasi ini bukan kanal peringatan resmi PVMBG.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
