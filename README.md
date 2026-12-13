@@ -1,1 +1,0 @@
-# Siaga-Geologi-MAGMA-API
